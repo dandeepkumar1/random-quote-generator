@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Quote Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    .quote-text {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .author-name {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <p class="quote-text" id="quote">"Loading..."</p>
+    <p class="author-name" id="author">- Author</p>
+    <button class="btn" onclick="getRandomQuote()">New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+      { text: "Be yourself; everyone else is already taken.", author: "Oscar Wilde" },
+      { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+      { text: "It always seems impossible until it's done.", author: "Nelson Mandela" }
+    ];
+
+    let lastIndex = -1;
+
+    function getRandomQuote() {
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * quotes.length);
+      } while (randomIndex === lastIndex && quotes.length > 1);
+
+      lastIndex = randomIndex;
+      document.getElementById('quote').innerText = `"${quotes[randomIndex].text}"`;
+      document.getElementById('author').innerText = `- ${quotes[randomIndex].author}`;
+    }
+
+    // Display a random quote when the page loads
+    window.onload = getRandomQuote;
+  </script>
+</body>
+</html>
